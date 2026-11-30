@@ -1,0 +1,42 @@
+### Share with me - Sharing NG
+
+Server(s): <br>
+Device(s): <br>
+Execution date: <br>
+Tester:  <br>
+Context: <br>
+
+
+| Test name | Steps to execute | Expected result | Result | Comments |
+|---|---|---|---|---|
+| **List shares** |
+| Shares tab lists incoming shares | 1. Log in to a oCIS account that has resources shared with it.<br>2. Tap the `Shares` tab. | The resources shared with the user are listed, each showing its name, size and the display name of the user who shared it. Check in both orientations. | | |
+| Hidden share | 1. In the web client, hide one of the shares received by the test user.<br>2. Open the `Shares` tab in the app and pull to refresh. | The hidden share is not listed; the remaining shares still are. Check in both orientations. | | |
+| Sync badge shown | 1. In the web client, enable sync on one share and leave another without it.<br>2. Open the `Shares` tab. | The synchronized share shows the sync badge next to the sharing badge and to the left of its size; the other share shows no sync badge.  Check in both orientations.| | |
+| Empty state  | 1. Log in with an account that has no shares received.<br>2. Open the `Shares` tab. | The `No shares` / `You are not collaborating`<br>`on other people's resources.` view is shown.  Check in both orientations.| | |
+| **Operations** |
+| Browse into a shared folder | 1. Open the `Shares` tab.<br> 2. Tap a shared folder. | The folder's contents are listed | | |
+| Back from a shared folder | 1. Browse into a shared folder from the `Shares` tab.<br> 2. Press back. | The `Shared with me` list is shown again, still on the `Shares` tab, with the toolbar titled `Shares`. | | |
+| Download a shared file | 1. Open the `Shares` tab.<br>2. Tap a shared file. | The file is downloaded and previewed  | | |
+| Add content to a folder with permissions| 1. Open the `Shares` tab.<br>2. Tap a shared folder that was shared with edit permission<br>3. Upload content | 2. FAB is displayed<br>3. Content upload (check in web) | | |
+| Add content to a folder without permissions | 1. Open the `Shares` tab.<br>2. Tap a shared folder that was shared without edit permission, only view| FAB is not displayed because no permission to add| | |
+| Edit file with permissions | 1. Open the `Shares` tab.<br>2. Open a file that was shared with edit permission with an external app<br>3. Modify the file and save it | Change is reflected in the app and upload in the uploads view (check in web)| | |
+| Edit file without permissions | 1. Open the `Shares` tab.<br>2. Open a file that was shared with view permission with an external app<br>3. Modify the file and save it | Change is not reflected in the app and upload failed in uploads view| | |
+| Set a shared file as available offline | 1. Open the `Shares` tab.<br>2. Open a shared file's three-dot menu.<br>3. Choose `Set as available offline`. | The file is downloaded, kept in sync and shows the available-offline indicator. | | |
+| Set a shared folder as available offline | 1. Open the `Shares` tab.<br>2. Open a shared folder's three-dot menu.<br>3. Choose `Set as available offline`. | The folder is marked available offline and its contents are synchronized. | | |
+| Unset a shared file as available offline | 1. Open the `Shares` tab.<br>2. Open a shared av. offline file's three-dot menu.<br>3. Choose `Unset as available offline`. | The file is downloaded, but it does not show the available-offline indicator. | | |
+| Unset a shared folder as available offline | 1. Open the `Shares` tab.<br>2. Open a shared av. offline folder's three-dot menu.<br>3. Choose `Unset as available offline`. | The folder's content is downloaded, but it does not show the available-offline indicator. | | |
+| Share panel offers only the permalink | 1. Open the `Shares` tab.<br> 2. Open an entry's three-dot menu and choose `Share`. | The panel shows the permalink button in the header; the `Share with people` and `Public links` sections are absent. | | |
+| Refresh - new share | 1. Open the `Shares` tab.<br> 2. From the web client, share a new resource with the user.<br> 3. Pull down on the list. | The new share appears in the list. | | |
+| Refresh - no shares | 1. Open the `Shares` tab, where there is only one share<br> 2. From the web client, unshare it<br> 3. Pull down on the list. | No shares in the list, placeholder instead | | |
+| Documents Provider folder opens without a prior tab visit | 1. Add a spaces-enabled account.<br> 2. From Files app, browse the account root.<br>3. Open `Shares`. | The `Shares` folder is listed and opens, showing the shares received by the user. | | |
+| Documents Provider hides hidden shares | 1. Hide one received share in the web client.<br> 2. From Files app, open the account's `Shares` folder in the picker. | The hidden share is not listed; the others are. | | |
+| Documents Provider operations unchanged | 1. From Files app, open a file inside the `Shares` folder, then download one and upload into a writable folder.<br>2. Try to create, rename or delete inside `Shares`. | Operations behave as before; create, rename and delete remain unavailable inside `Shares`, exactly as before this change. | | |
+| **Errors** |
+| Download no-shared | 1. Click on the Shares tab<br>2. In the web client, unshare the item<br>3. Click on the item to download it | Error `item not found` because the sharee has no longer access| | |
+| Av. offline no-shared | 1. Click on the Shares tab<br>2. In the web client, unshare the item<br>3. Click on Set as available offline | Error `item not found` because the sharee has no longer access| | |
+| No connection | 1. Click on the Shares tab<br>2. Remove connection from device<br>3. Pull to refresh | Error `device is not connected to a network` |
+| Server down | 1. Click on the Shares tab<br>2. Switch server down<br>3. Pull to refresh | Error `connecting to the server` | | |
+| **Accessibility** |
+| Talkback | 1. Enable Talkback<br>2. Navigate and browse through the Shares tab | Everything is correctly announced and actionable | | |
+| Keyboard | 1. Attach a physical keyboard via Bluetooth<br>2. Navigate and browse through the Shares tab | All items are reachable and actionable | | |
